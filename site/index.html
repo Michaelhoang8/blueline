@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blueline: measure, coordinate and schedule a building</title>
+<meta name="description" content="Quantity takeoff, clash review and schedule checks from real building files.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-sheet="model">
+<div class="frame" aria-hidden="true"><span class="zones top"></span><span class="zones side"></span></div>
+<main>
+  <section id="stage" aria-label="Building model">
+    <canvas id="view" tabindex="0" aria-label="3D model. Drag to turn, scroll to zoom, click a part to measure it."></canvas>
+    <svg id="pencil" aria-hidden="true"></svg>
+    <div id="tools">
+      <fieldset id="trades"><legend>Trades</legend></fieldset>
+      <label>Lift the floors apart <input id="explode" type="range" min="0" max="1" step="0.01" value="0"></label>
+      <button id="home" type="button">Reset view</button>
+    </div>
+    <p id="loading">Developing the print…</p>
+  </section>
+  <section id="wide" hidden></section>
+  <aside id="panel" aria-live="polite"></aside>
+  <nav id="title-block" aria-label="Sheets">
+    <h1>Blueline</h1>
+    <p id="sheet-note"></p>
+    <ol id="sheets"></ol>
+  </nav>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

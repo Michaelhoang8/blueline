@@ -1,0 +1,7 @@
+data/duplex/
+data/site/
+data/plan.xml
+data/site-log.csv
+__pycache__/
+node_modules/
+.venv/

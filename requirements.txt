@@ -1,0 +1,5 @@
+ifcopenshell==0.9.0.post1
+numpy>=2
+shapely>=2.1
+fast-simplification>=0.1.9
+openpyxl>=3.1

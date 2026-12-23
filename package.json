@@ -1,0 +1,1 @@
+{"name":"blueline","private":true,"type":"module","scripts":{"build":"esbuild web/main.js --bundle --minify --format=esm --outfile=site/main.js && node web/copy.mjs","test:web":"node --test web/*.test.mjs"},"devDependencies":{"@fontsource/architects-daughter":"^5.0.0","@fontsource-variable/national-park":"^5.0.0","esbuild":"^0.25.0","three":"^0.180.0"}}
