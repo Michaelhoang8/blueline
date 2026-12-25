@@ -29,6 +29,26 @@ Before anyone builds, someone has to work out how much concrete, brick and pipe 
 
 There is also an [Excel bid workbook](site/bid-workbook.xlsx) with waste, unit prices, overhead and a clash log to fill in. It comes without prices, because real ones depend on where and when you buy.
 
+## Will the concrete hold?
+
+<p align="center"><img src="docs/concrete.webp" alt="Two concrete cylinders in test presses. You guess whether the second one will be strong enough, then it is crushed and two rules are scored on the same mixes" width="100%"></p>
+
+Concrete is tested by crushing cylinders of it. The result that counts comes 28 days after the pour, so crews crush one at 7 days and guess. **[Try making the call yourself](https://michaelhoang8.github.io/blueline/concrete/)** on 114 real lab mixes.
+
+- The rule of thumb says concrete has 65% of its strength by day 7. That's right for plain cement. When half the cement is swapped for slag or fly ash, the typical figure is **47%**.
+- A rule that allows for the swap cuts the typical miss from **5.2 to 2.3 MPa**, judged only on mixes it hadn't seen.
+- If a job needs 25 MPa, the rule of thumb would reject **16 of 90 good mixes** at day 7. The better rule rejects **7**, and lets one weak mix through.
+- Above 50 MPa neither one is safe to rely on. The day 28 test still decides.
+
+<details>
+<summary>How it was checked</summary>
+
+The better rule uses four numbers fitted to the day 7 strength and the share of slag and fly ash. To judge it fairly, each mix is guessed by a version that never saw that combination of powders. `tests/test_concrete.py` recomputes every guess and count in Python with NumPy, separately from the JavaScript behind the page. Rebuild with `node concrete/build.mjs`.
+
+These are lab mixes, not samples from a building site, and the 28-day results carry their own scatter.
+
+</details>
+
 ## How it works
 
 ```
@@ -68,6 +88,7 @@ Tests: `python -m unittest discover -s tests` and `npm run test:web`. The browse
 
 - **Duplex Apartment** models: BSI (2020) "Duplex Apartment Test Files," buildingSMART International, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), from the [community sample files](https://github.com/buildingsmart-community/Community-Sample-Test-Files). Meshes were simplified for the browser; measurements use the originals.
 - **Schependomlaan** schedule and site log: Stijn van Schaijk, TU Eindhoven, with Hendriks Bouw en Ontwikkeling, ROOT, TNO and RAAMAC, shared for scientific and academic use through the [same collection](https://github.com/buildingsmart-community/Community-Sample-Test-Files). The raw files are downloaded, not stored here. Task names were translated from Dutch.
-- Typefaces: National Park and Architects Daughter, SIL Open Font License.
+- **Concrete tests:** I-Cheng Yeh (1998), [Concrete Compressive Strength](https://doi.org/10.24432/C5PK67), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Typefaces: National Park, Architects Daughter, Big Shoulders Stencil and Hanken Grotesk, SIL Open Font License.
 
 Code is [MIT licensed](LICENSE).
